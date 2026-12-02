@@ -36,7 +36,7 @@ function drawPortrait(cn, c, t, sc, bg, skin) {
       x.fillRect(0, 0, w, h);
     }
     const R =
-      c.k === "tank" || c.k === "wall" || c.k === "brute" ? 21 : 16;
+      c.k === "tank" || c.k === "wall" || c.k === "brute" || c.k === "lion" ? 21 : 16;
     const e = {
       x: 0,
       y: 0,

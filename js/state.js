@@ -214,7 +214,7 @@ function mk(i, x, y, ci, tm, role, pl) {
     mods,
     x,
     y,
-    r: c.k === "tank" || c.k === "wall" || c.k === "brute" ? 21 : 16,
+    r: c.k === "tank" || c.k === "wall" || c.k === "brute" || c.k === "lion" ? 21 : 16,
     hp: c.hp * mods.hp,
     max: c.hp * mods.hp,
     skin: pl ? skinPal(pl.loadout.skin) : null,

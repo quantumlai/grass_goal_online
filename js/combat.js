@@ -213,6 +213,104 @@ function shoot(e, ang, sup) {
     } else
       for (let i = -1; i <= 1; i++)
         B(e, ang + i * 0.14, { d: 9, sp: 560, life: 0.5, r: 5, slow: 1 });
+  } else if (k === "dragon") {
+    if (sup) {
+      for (const o of G.ents)
+        if (
+          o.tm !== e.tm &&
+          !o.dead &&
+          Math.hypot(o.x - e.x, o.y - e.y) < 340
+        ) {
+          hurt(o, 55, e.id);
+          o.slow = 2.5;
+          const aa = Math.atan2(o.y - e.y, o.x - e.x);
+          o.vx += Math.cos(aa) * 520;
+          o.vy += Math.sin(aa) * 520;
+        }
+      pushBall(e.x, e.y, 300, 780);
+      G.parts.push({ x: e.x, y: e.y, t: 0.65, boom: 1, col: "#ff9f43" });
+      G.parts.push({ x: e.x, y: e.y, t: 0.5, heal: 1, col: "#ff9f43" });
+    } else
+      for (let i = -2; i <= 2; i++)
+        B(e, ang + i * 0.13, {
+          d: 13,
+          sp: 500,
+          life: 0.55,
+          r: 6,
+          slow: 1,
+        });
+  } else if (k === "phoenix") {
+    if (sup) {
+      e.hp = Math.min(e.max, e.hp + 110);
+      e.haste = 5;
+      for (const o of G.ents)
+        if (
+          o.tm !== e.tm &&
+          !o.dead &&
+          Math.hypot(o.x - e.x, o.y - e.y) < 300
+        ) {
+          hurt(o, 48, e.id);
+          o.poison = 2.5;
+          o.poisonBy = e.id;
+          const aa = Math.atan2(o.y - e.y, o.x - e.x);
+          o.vx += Math.cos(aa) * 420;
+          o.vy += Math.sin(aa) * 420;
+        }
+      G.parts.push({ x: e.x, y: e.y, t: 0.6, boom: 1, col: "#ff5e3a" });
+      G.parts.push({ x: e.x, y: e.y, t: 0.5, heal: 1, col: "#ffd23f" });
+    } else
+      B(e, ang, {
+        d: 18,
+        sp: 440,
+        life: 0.6,
+        r: 7,
+        pois: 1,
+      });
+  } else if (k === "lion") {
+    if (sup) {
+      e.dash = 0.5;
+      e.dashA = ang;
+      e.dashHit = {};
+      e.dashD = 70;
+      e.dashHeal = 0;
+    } else
+      for (let i = -1; i <= 1; i++)
+        B(e, ang + i * 0.16, {
+          d: 20,
+          sp: 410,
+          life: 0.35,
+          r: 9,
+        });
+  } else if (k === "prism") {
+    if (sup) {
+      for (const o of G.ents)
+        if (!o.dead && Math.hypot(o.x - e.x, o.y - e.y) < 340) {
+          if (o.tm === e.tm) {
+            o.hp = Math.min(o.max, o.hp + 75);
+            o.haste = 4;
+            G.parts.push({
+              x: o.x,
+              y: o.y,
+              t: 0.5,
+              heal: 1,
+              col: "#e056fd",
+            });
+          } else {
+            hurt(o, 38, e.id);
+            const aa = Math.atan2(o.y - e.y, o.x - e.x);
+            o.vx += Math.cos(aa) * 360;
+            o.vy += Math.sin(aa) * 360;
+          }
+        }
+      G.parts.push({ x: e.x, y: e.y, t: 0.55, heal: 1, col: "#e056fd" });
+    } else
+      B(e, ang, {
+        d: 15,
+        sp: 560,
+        life: 0.7,
+        r: 5,
+        pierce: 1,
+      });
   } else {
     if (sup) {
       e.hp = Math.min(e.max, e.hp + 100);
@@ -245,6 +343,8 @@ function stepFx(e, dt) {
   if (e.kickBoost > 0) e.kickBoost -= dt;
   if (e.c.k === "mage" && e.hp < e.max)
     e.hp = Math.min(e.max, e.hp + 6 * dt);
+  if (e.c.k === "phoenix" && e.hp < e.max * 0.3)
+    e.hp = Math.min(e.max, e.hp + 12 * dt);
   if (e.poison > 0) {
     e.poison -= dt;
     e.hp -= 14 * dt;
@@ -408,6 +508,58 @@ function useAbility(e) {
     e.x = nx;
     e.y = ny;
     e.haste = 2;
+  } else if (k === "dragon") {
+    e.shield = 2.5;
+    e.dash = 0.45;
+    e.dashA = e.ang;
+    e.dashHit = {};
+    e.dashD = 50;
+    e.dashHeal = 0;
+    G.parts.push({ x: e.x, y: e.y, t: 0.45, heal: 1, col: "#ff9f43" });
+  } else if (k === "phoenix") {
+    e.hp = Math.min(e.max, e.hp + 55);
+    e.haste = 4;
+    for (const o of G.ents)
+      if (
+        o.tm !== e.tm &&
+        !o.dead &&
+        Math.hypot(o.x - e.x, o.y - e.y) < 200
+      ) {
+        hurt(o, 35, e.id);
+        const aa = Math.atan2(o.y - e.y, o.x - e.x);
+        o.vx += Math.cos(aa) * 550;
+        o.vy += Math.sin(aa) * 550;
+      }
+    pushBall(e.x, e.y, 180, 650);
+    G.parts.push({ x: e.x, y: e.y, t: 0.5, boom: 1, col: "#ff5e3a" });
+    G.parts.push({ x: e.x, y: e.y, t: 0.5, heal: 1, col: "#ffd23f" });
+  } else if (k === "lion") {
+    e.shield = 5;
+    for (const o of G.ents)
+      if (
+        o.tm !== e.tm &&
+        !o.dead &&
+        Math.hypot(o.x - e.x, o.y - e.y) < 230
+      )
+        o.slow = 3.5;
+    G.parts.push({ x: e.x, y: e.y, t: 0.55, heal: 1, col: "#f4a261" });
+  } else if (k === "prism") {
+    for (const o of G.ents)
+      if (
+        o.tm === e.tm &&
+        !o.dead &&
+        Math.hypot(o.x - e.x, o.y - e.y) < 220
+      ) {
+        o.shield = 4;
+        o.haste = 3;
+        G.parts.push({
+          x: o.x,
+          y: o.y,
+          t: 0.45,
+          heal: 1,
+          col: "#e056fd",
+        });
+      }
   } else {
     let nx = e.x,
       ny = e.y;
@@ -502,6 +654,7 @@ function hurt(e, d, by) {
   if (e.dead || e.roll > 0) return;
   if (e.c.k === "tank") d *= 0.85;
   if (e.c.k === "wall") d *= 0.9;
+  if (e.c.k === "lion") d *= 0.88;
   if (e.shield > 0) d *= 0.25;
   if (e.dash > 0) d *= 0.5;
   d *= e.mods.def;

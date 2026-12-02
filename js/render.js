@@ -651,6 +651,10 @@ function drawChar(e) {
     bat: ["#bde0ff", "#3b82f6"],
     cactus: ["#b6f5a0", "#37a04a"],
     bloom: ["#ffc2e2", "#e2559b"],
+    dragon: ["#ffc078", "#e8590c"],
+    phoenix: ["#ff9f7a", "#e03131"],
+    lion: ["#ffd8a8", "#e67700"],
+    prism: ["#eebefa", "#9c36b5"],
   }[k];
   const oval = (px, py, rx, ry, col, w) => {
     ctx.fillStyle = col;
@@ -1242,6 +1246,194 @@ function drawChar(e) {
         ctx.lineTo(r - 2, 16);
         ctx.closePath();
         ctx.fill();
+        ctx.stroke();
+      });
+    } else if (k === "dragon") {
+      rot(() => {
+        ctx.fillStyle = "#e8590c";
+        ctx.strokeStyle = OL;
+        ctx.lineWidth = 2.5;
+        for (const sg of [-1, 1]) {
+          ctx.beginPath();
+          ctx.moveTo(-r + 2, sg * 3);
+          ctx.lineTo(-r - 18, sg * (10 + Math.sin(T * 8) * 2));
+          ctx.lineTo(-r - 6, sg * 14);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      });
+      body();
+      for (let i = -2; i <= 2; i++) {
+        ctx.fillStyle = hit ? "#fff" : i % 2 ? "#ff922b" : "#fa5252";
+        ctx.strokeStyle = OL;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x + i * 5 - 4, y - r + 3);
+        ctx.lineTo(x + i * 6, y - r - 14 - (Math.abs(i) ? 0 : 4));
+        ctx.lineTo(x + i * 5 + 4, y - r + 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      face(2, 0);
+      ctx.strokeStyle = "#fa5252";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(x, y, r - 3, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+      rot(() => {
+        rr(r - 4, -6, 18, 12, "#ff922b");
+        ctx.fillStyle = "#ffe066";
+        ctx.beginPath();
+        ctx.moveTo(r + 14, 0);
+        ctx.lineTo(r + 26, -5);
+        ctx.lineTo(r + 22, 0);
+        ctx.lineTo(r + 26, 5);
+        ctx.closePath();
+        ctx.fill();
+      });
+    } else if (k === "phoenix") {
+      rot(() => {
+        ctx.fillStyle = "#fa5252";
+        ctx.strokeStyle = OL;
+        ctx.lineWidth = 2.5;
+        for (const sg of [-1, 1]) {
+          ctx.beginPath();
+          ctx.moveTo(-r + 4, sg * 2);
+          ctx.quadraticCurveTo(
+            -r - 12,
+            sg * (16 + Math.sin(T * 7) * 3),
+            -r - 22,
+            sg * 4,
+          );
+          ctx.quadraticCurveTo(-r - 8, sg * 8, -r + 4, sg * 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      });
+      body();
+      for (let i = -1; i <= 1; i++) {
+        ctx.fillStyle = hit ? "#fff" : "#ff922b";
+        ctx.strokeStyle = OL;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x + i * 6 - 3, y - r + 2);
+        ctx.lineTo(x + i * 8, y - r - 12 + Math.abs(i) * 3);
+        ctx.lineTo(x + i * 6 + 3, y - r + 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      face(3, 1);
+      ctx.fillStyle = "#ffe066";
+      ctx.beginPath();
+      ctx.arc(x, y - r - 6, 3.5 + Math.sin(T * 10), 0, 6.283);
+      ctx.fill();
+      rot(() => {
+        ctx.fillStyle = "#fa5252";
+        ctx.strokeStyle = OL;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(r + 10, 0, 8 + Math.sin(T * 9), 0, 6.283);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffe066";
+        ctx.beginPath();
+        ctx.arc(r + 10, 0, 3.5, 0, 6.283);
+        ctx.fill();
+      });
+    } else if (k === "lion") {
+      rot(() => {
+        for (const sg of [-1, 1]) {
+          ctx.fillStyle = "#e67700";
+          ctx.strokeStyle = OL;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(r - 2, sg * (r - 4), 8, 0, 6.283);
+          ctx.fill();
+          ctx.stroke();
+        }
+      });
+      body();
+      for (let i = 0; i < 8; i++) {
+        const q = i * 0.785 + 0.2;
+        ctx.fillStyle = hit ? "#fff" : "#fab005";
+        ctx.strokeStyle = OL;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(
+          x + Math.cos(q) * (r - 2),
+          y + Math.sin(q) * (r - 2) - 2,
+        );
+        ctx.lineTo(
+          x + Math.cos(q) * (r + 9),
+          y + Math.sin(q) * (r + 9) - 2,
+        );
+        ctx.lineTo(
+          x + Math.cos(q + 0.35) * (r - 2),
+          y + Math.sin(q + 0.35) * (r - 2) - 2,
+        );
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      face(1, 0);
+      ctx.fillStyle = hit ? "#fff" : "#ffd8a8";
+      ctx.strokeStyle = OL;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(x, y - 5, r, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      rot(() => {
+        rr(r - 3, -7, 14, 14, "#fab005");
+        ctx.fillStyle = "#fff3bf";
+        ctx.fillRect(r + 4, -3, 5, 6);
+      });
+    } else if (k === "prism") {
+      rot(() => {
+        const cols = ["#fa5252", "#fcc419", "#51cf66", "#339af0", "#cc5de8"];
+        for (let j = 0; j < 5; j++) {
+          ctx.strokeStyle = cols[j];
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(-r - 4 - j * 3, Math.sin(T * 4 + j) * 6);
+          ctx.lineTo(-r - 14 - j * 3, Math.sin(T * 4 + j) * 6);
+          ctx.stroke();
+        }
+      });
+      body();
+      for (let i = 0; i < 6; i++) {
+        const q = i * 1.047 + T * 0.6;
+        const cols = ["#fa5252", "#fcc419", "#51cf66", "#339af0", "#cc5de8", "#ff922b"];
+        ctx.fillStyle = hit ? "#fff" : cols[i];
+        ctx.strokeStyle = OL;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(
+          x + Math.cos(q) * 7,
+          y - r - 1 + Math.sin(q) * 4,
+          5,
+          3.5,
+          q,
+          0,
+          6.283,
+        );
+        ctx.fill();
+        ctx.stroke();
+      }
+      face(3, 1);
+      rot(() => {
+        rr(r - 5, -4, 12, 8, "#e056fd");
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(r + 10, 0, 4 + Math.sin(T * 8), 0, 6.283);
+        ctx.fill();
+        ctx.strokeStyle = OL;
+        ctx.lineWidth = 2;
         ctx.stroke();
       });
     } else {

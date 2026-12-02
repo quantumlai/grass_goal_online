@@ -139,7 +139,8 @@ function update(dt, inputs) {
         );
         if (b.slow) e.slow = 1.5;
         if (b.pois) {
-          e.poison = G.ents[b.o].c.k === "toxic" ? 4.5 : 3;
+          const ok = G.ents[b.o].c.k;
+          e.poison = ok === "toxic" ? 4.5 : ok === "phoenix" ? 1.8 : 3;
           e.poisonBy = b.o;
         }
         if (b.steal) {
@@ -556,7 +557,11 @@ function stepAI(e, dt) {
         (k === "brute" && bd < 220) ||
         (k === "bat" && bd < 260) ||
         (k === "cactus" && bd < 260) ||
-        (k === "bloom" && bd < 320)
+        (k === "bloom" && bd < 320) ||
+        (k === "dragon" && bd < 280) ||
+        (k === "phoenix" && bd < 240) ||
+        (k === "lion" && bd < 230) ||
+        (k === "prism" && bd < 300)
       )
         useAbility(e);
     }

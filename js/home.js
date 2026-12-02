@@ -138,7 +138,7 @@ function drawHome(ts) {
     ctx.fill();
   }
   const s = Math.max(1.4, Math.min(4.6, (vh - 340) / 60)),
-    R = c.k === "tank" || c.k === "wall" || c.k === "brute" ? 21 : 16;
+    R = c.k === "tank" || c.k === "wall" || c.k === "brute" || c.k === "lion" ? 21 : 16;
   const e = {
     x: 0,
     y: 0,

@@ -116,8 +116,9 @@ const SOUNDS = {
 // 普通攻擊依角色類型換聲音
 const SHOT_SOUND = {
   gun: "pew", eng: "pew", cactus: "pew", bloom: "pew", frost: "pew", toxic: "pew",
-  snipe: "snipe", bomb: "lob", mage: "magic",
-  tank: "swing", wall: "swing", brute: "swing", bat: "swing", dash: "swing",
+  prism: "pew", dragon: "pew",
+  snipe: "snipe", bomb: "lob", mage: "magic", phoenix: "magic",
+  tank: "swing", wall: "swing", brute: "swing", bat: "swing", dash: "swing", lion: "swing",
 };
 const SFX_GAP = { pew: 0.05, hit: 0.06, swing: 0.05 }; // 同一種音效最短間隔(秒),其他 0.03
 
